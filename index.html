@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custos e Tarifas | Seja Livre Investimentos</title>
+<meta name="description" content="Tabela operacional e estrutura de custos Bovespa e BM&F — Seja Livre Investimentos, credenciado à Genial Investimentos. Vigente 06/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060A0E;
+  --surface:#0C1319;
+  --surface-2:#111B23;
+  --line:#1E2C36;
+  --line-soft:#17222B;
+  --text:#EAF2F7;
+  --muted:#7E93A2;
+  --muted-2:#5C6E7B;
+  --live:#2BE6BA;
+  --live-dim:rgba(43,230,186,.12);
+  --live-line:rgba(43,230,186,.34);
+  --warn:#F0B45F;
+
+  --font-display:'Sora','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --wrap:1120px;
+  --r:14px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(900px 480px at 78% -8%, rgba(43,230,186,.09), transparent 62%),
+    radial-gradient(700px 500px at 5% 4%, rgba(31,110,160,.10), transparent 60%),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.020) 0 1px, transparent 1px 46px);
+}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(6,10,14,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar-in{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;text-decoration:none;color:inherit;flex:0 0 auto}
+.brand-logo{height:28px;width:auto;display:block;transition:opacity .18s}
+.brand:hover .brand-logo{opacity:.82}
+.topbar-spacer{flex:1}
+.top-links{display:flex;gap:22px;align-items:center}
+.top-links a{
+  color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500;
+  letter-spacing:.01em;padding:6px 0;border-bottom:1px solid transparent;transition:.18s;
+}
+.top-links a:hover{color:var(--text);border-bottom-color:var(--live)}
+.btn-print{
+  font-family:var(--font-body);font-size:12.5px;font-weight:600;color:var(--text);
+  background:transparent;border:1px solid var(--line);border-radius:99px;
+  padding:8px 15px;cursor:pointer;transition:.18s;white-space:nowrap;
+}
+.btn-print:hover{border-color:var(--live-line);color:var(--live)}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 12px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 14px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px var(--live-dim)}
+h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.04;letter-spacing:-.035em;
+  margin:26px 0 0;max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--live)}
+.lead{color:var(--muted);max-width:60ch;margin:22px 0 0;font-size:16px}
+.lead strong{color:var(--text);font-weight:600}
+
+/* ---------- switch panel (signature) ---------- */
+.switch-panel{
+  margin:44px 0 0;
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  padding:20px 22px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:20px;
+}
+.switch-copy{flex:1 1 300px;min-width:0}
+.switch-copy .k{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);
+}
+.switch-copy .v{font-family:var(--font-display);font-weight:600;font-size:15.5px;margin-top:7px;letter-spacing:-.01em}
+.switch-copy .v b{color:var(--live);font-weight:700}
+.seg{
+  display:flex;background:#0A1116;border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px;flex:0 0 auto;
+}
+.seg button{
+  font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  color:var(--muted);background:transparent;border:0;border-radius:99px;
+  padding:9px 18px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--text);color:#08121A}
+.seg button.on[aria-pressed="true"]{background:var(--live);color:#04231C}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0}
+.search{position:relative;flex:1 1 260px;max-width:340px}
+.search input{
+  width:100%;font-family:var(--font-body);font-size:14px;color:var(--text);
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px 11px 38px;outline:none;transition:.18s;
+}
+.search input::placeholder{color:var(--muted-2)}
+.search input:focus{border-color:var(--live-line);box-shadow:0 0 0 3px var(--live-dim)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.hint{font-size:12.5px;color:var(--muted-2)}
+
+/* ---------- sections ---------- */
+section{padding:60px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.sec-num{font-family:var(--font-mono);font-size:12px;color:var(--live);letter-spacing:.08em}
+.sec-head h2{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.7rem);
+  letter-spacing:-.028em;margin:0;
+}
+.sec-head p{margin:0 0 0 auto;color:var(--muted-2);font-size:12.5px;text-align:right}
+
+.block{margin-top:30px}
+.block-title{
+  display:flex;align-items:center;gap:11px;
+  font-family:var(--font-display);font-weight:600;font-size:14.5px;letter-spacing:-.01em;margin-bottom:12px;
+}
+.block-title span{font-weight:400;color:var(--muted-2);font-size:12.5px;font-family:var(--font-body)}
+
+/* ---------- tables ---------- */
+.tbl-shell{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-2);text-align:right;padding:13px 20px;background:#0A1116;
+  border-bottom:1px solid var(--line);
+}
+thead th:first-child{text-align:left}
+tbody td{
+  padding:13px 20px;border-bottom:1px solid var(--line-soft);text-align:right;
+  font-family:var(--font-mono);font-size:13.5px;font-weight:500;
+  transition:opacity .22s ease, color .22s ease;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.018)}
+td.asset{
+  text-align:left;font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--text);
+  letter-spacing:-.005em;
+}
+td.asset small{display:block;color:var(--muted-2);font-size:11.5px;font-weight:400;margin-top:2px}
+sup{font-size:9px;color:var(--live);font-family:var(--font-mono);margin-left:1px}
+.col-both{color:var(--muted);font-size:12.5px;letter-spacing:-.01em}
+.zero{
+  display:inline-block;font-weight:700;font-size:12px;letter-spacing:.1em;
+  color:var(--live);background:var(--live-dim);border:1px solid var(--live-line);
+  border-radius:6px;padding:3px 10px;
+}
+/* estado do RLP */
+body.rlp-on .c-off{opacity:.28}
+body.rlp-off .c-on{opacity:.28}
+body.rlp-on thead th.h-off{opacity:.4}
+body.rlp-off thead th.h-on{opacity:.4}
+tr.hidden{display:none}
+
+/* ---------- zeragem ---------- */
+.zer-grid{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start}
+.calc{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));padding:22px;
+}
+.calc label{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px}
+.calc input{
+  width:100%;font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--text);
+  background:#0A1116;border:1px solid var(--line);border-radius:10px;padding:13px 15px;outline:none;transition:.18s;
+}
+.calc input:focus{border-color:var(--live-line);box-shadow:0 0 0 3px var(--live-dim)}
+.calc-out{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.calc-out .k{font-size:12.5px;color:var(--muted)}
+.calc-out .v{font-family:var(--font-display);font-weight:800;font-size:34px;letter-spacing:-.04em;color:var(--live);margin-top:4px;line-height:1}
+.calc-out .f{font-size:12px;color:var(--muted-2);margin-top:9px}
+tr.tier-hit td{background:var(--live-dim)!important;color:var(--live)}
+tr.tier-hit td.asset{color:var(--live)}
+
+/* ---------- notas ---------- */
+.notes{
+  margin-top:26px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);padding:26px 28px;
+}
+.notes h3{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:-.01em;margin:0 0 16px}
+.notes ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.notes li{position:relative;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.62}
+.notes li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--live)}
+.notes li b{color:var(--text);font-weight:600}
+.footnotes{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:18px;display:grid;gap:10px}
+.footnotes p{margin:0;color:var(--muted-2);font-size:12.5px;line-height:1.6;padding-left:20px;position:relative}
+.footnotes p b{color:var(--muted);font-family:var(--font-mono);position:absolute;left:0;top:0;font-size:11px}
+.alert{
+  margin-top:22px;border:1px solid rgba(240,180,95,.28);background:rgba(240,180,95,.07);
+  border-radius:10px;padding:15px 18px;color:#F3D6A6;font-size:13.5px;line-height:1.6;
+}
+.alert b{color:var(--warn)}
+
+/* ---------- cta / footer ---------- */
+.cta{
+  margin:74px 0 0;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(120deg,var(--surface-2),var(--surface) 60%);
+  padding:38px 34px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;
+}
+.cta-copy{flex:1 1 340px}
+.cta h3{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.03em;margin:0}
+.cta p{margin:9px 0 0;color:var(--muted);font-size:14px;max-width:48ch}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-family:var(--font-body);font-weight:600;font-size:14px;
+  border-radius:99px;padding:13px 24px;transition:.2s;white-space:nowrap;
+}
+.btn-primary{background:var(--live);color:#04231C}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--live-line);color:var(--live)}
+
+footer{margin-top:60px;border-top:1px solid var(--line-soft);padding:30px 0 56px}
+.foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot-in p{margin:0;color:var(--muted-2);font-size:12px;line-height:1.7}
+.foot-brand{display:flex;flex-direction:column;gap:15px;align-items:flex-start}
+.foot-logo{height:24px;width:auto;display:block;opacity:.85}
+.foot-in .stamp{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+
+:focus-visible{outline:2px solid var(--live);outline-offset:3px;border-radius:4px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:920px){
+  .zer-grid{grid-template-columns:1fr}
+  .top-links{display:none}
+}
+@media (max-width:760px){
+  .brand-logo{height:23px}
+  .hero{padding:52px 0 4px}
+  .sec-head p{display:none}
+  .switch-panel{padding:18px}
+  .seg{width:100%}
+  .seg button{flex:1}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl-shell{border-radius:12px}
+  tbody tr{display:block;border-bottom:1px solid var(--line);padding:14px 16px}
+  tbody tr:last-child{border-bottom:0}
+  tbody td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0;border:0;text-align:right}
+  tbody td.asset{display:block;padding:0 0 8px;font-size:14.5px;font-weight:600}
+  tbody td::before{
+    content:attr(data-label);font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted-2);text-align:left;flex:0 0 auto;
+  }
+  tbody td.asset::before{content:none}
+  tbody tr:hover td{background:transparent}
+  .cta{padding:28px 22px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- impressão ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  body::before,.topbar,.toolbar,.cta,.switch-panel .seg,.btn-print{display:none!important}
+  .wrap{max-width:100%;padding:0}
+  h1{font-size:26pt;color:#111}
+  h1 em{color:#0B7A5F}
+  .lead,.hint{color:#444}
+  .tbl-shell,.notes,.calc{border:1px solid #ccc;background:#fff;break-inside:avoid}
+  thead th{position:static;background:#f3f4f5;color:#333;opacity:1!important}
+  tbody td{color:#111;opacity:1!important;border-bottom:1px solid #e6e6e6}
+  td.asset{color:#111}
+  .zero{color:#0B7A5F;background:#EAF8F3;border-color:#B6E3D5}
+  .sec-num,.calc-out .v{color:#0B7A5F}
+  .notes li,.footnotes p,.foot-in p{color:#444}
+  .foot-logo{filter:brightness(0);opacity:1}
+  section{padding-top:26px;break-inside:avoid}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="rlp-on">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#topo" aria-label="Seja Livre Investimentos, credenciado Genial Investimentos">
+      <img class="brand-logo" width="749" height="132" alt="Seja Livre Investimentos | Genial Investimentos" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAu0AAACECAMAAAATBOXuAAACf1BMVEUAAAD+/v7+/v7+/v7+/f3+/v7+/f3+/v7+/f1Kqfz67e1Oqf0A//9IqPtIp/1/f/9LqP1Ip/tRuf8AAP//39//AAD/qqpJqPt/f3+qqqq/v7/MzMz/v78Af/9Pn/dJp/zf398/n/c/qv9IkdpVxv9///+q////f3//zMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3oHxaAAAAoHRSTlMA/QUr0lCwcI/8DxEBz0kCLbAPAQgBA5ECAwQFBAIQcAggDAcJAgMCBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw3ryHwAAHf1JREFUeNrtnemC2zaSgKHCGR+JE6+dZJKZzMye7/+ES5zEUQCKEim11MQfW2oSpMCPhUJdYOxsZzvb8zbgcm1wjsfZXph1BuKyNs5O3s/2yrSrFXZx0n62k/azne2k/WxnO2k/29lO2s92tpP2s53tpP1sZztpP9vZTtrP9sQoLu2k/WzvQ+zm/5y0n+21WT9l+9nejRKj1dLksciftJ/tLSwedYhNVPotyHa4wzzzHO2nj3X79FpCNrZ7XtWsDOoDL02jPVz/5J2xT8TvzrYBwgx2i/tjZftyEHDOgZ16DmMff6zal3+/EHdrYg+/37PmOexHqtNE2a7VolcJfcL+6cfPP9Tt53+xr68nZMXdHnZOoNPdH0i7XULcY5Z5jvbrD0j7/PFFlJmCO363q5aw2/cMHkZ7BrtbQ7xrNeYHtP366aeT9qsJ5DXt/IG06+JW5DvW3T+xH3HaX0W4P4Z2WdF+eRjty5snqmnm/Ur3r+yvLu0/nbS/gmyv3zz5xIbIG298JNtP2l9Bby9toUsz8G51ma/sy0n7HWwy8DCbTH0ry708Le1wsw35Pz+ftO/f5OVOS8M57eJVaF8URHnzE/zy80n7/pctfalHIvCONJkdaGe//PhzaiftB+B+JF/zVap+nVXqHrQz9vGX0L6ctO8GYYyBFAaOvdCE9heyQO5C+xokcNK+wxVdtOVCFDdKCKU5e2R8O9TCXT+xRWYf2f71U2gn7TsyH4KNj1UcKJEDptDan9j8uA/toX06ZfsOF7ShtTlSj85LfaGosJP2t0V7CBpYNBgjLfKHK8mEiF+nVAm3guDPHeF+Be39RJ457bclAe2ZQUS9k8fQHpand8ifoMS3Q5pynjydYyvtGR8tK2PaYXguAmJxUPZhcDItra66E+zst0C7pU8erLa/ryzsTbQHCjIgSqhGtM/OZbiiCvjJnXOBzdXd/o2gZz+W9stF8UevUteBe0+0e8yk1MYWfjBG+8y1bBD6tLuDuNTluT3eKxnr/gGeX7g3+FPRvvblO9Narj+iOBveBu1WvJM5u0LVO2V7T+KCNKWnwS6lcpn46R+fM9r/nrPOq3OdIRlBdvlGitSCZANuVHmyRFVIMOupGn8blr50Geck4o/gar2uhLdCOzldqFDPTtpvoT2ty+umdObW/vuatvcX++/5ubJ1iS8PSlXhUKBVe661D7Ruv8s4iXTpS6ruj5BYMMiAdvi2dZYvDwOg0b4MAq1fVxjA1wYgmy6fjfZq0LZNZGTZDvrSaSLbZPPrlyDcf/6vT9mcYHrnKs5mtC8it3fd5oHmTm40ZbrXlw3s20Z7rvvQhj0e+M9M3WjOQmmfMOhVzGXKEjHWYJmuvKY4X7jTKmygXRAL7RBOTv+bdAeVxmk//LYBeBLtViSKS7+pzAz75deF98+/fszO1aNzTWV0WH5DQXv/LVvOrZ/NkHZgo76Wd2cL7QGwRfl3pvHE1gxJu/hwqpJqlz1d2t27OFQxkbmzoym+QdlOxTUOoRvBix1EfAxvox0Gwnl1saUr/uPjx19i7AxAmw2ACC7o0q7N7Fwq7dAX7OHF2kC7U/9zwLzu/22MZK1FLUDWyw+c9kF8u1uJ4IMkHO/ZTte464jgS0U2y7bB4pQttAE/Ob8tX5tp+Y+OjQN1CJeB53TcCbRPMalxL88Vs1NFEUJa0X6Zvyo02gl3Isi02/dfNGz1TePgFgz40uVD+bIvB+p2naIGPQ+ejr0nMw7ootDOkQPK3Nl++cji7c3GLxsMqeuhwRJGukO4wcM7p50CrNNmABtKSTlXl96eDbRXj6dPO/FOaLR3hkTJzqi7ZXp34JCzmrV0t4bXRE9cuNmDdoEcULxH/VixvHe9njt+yG1Av32rzVZZu512Iuzo+0g+N5PuG2m3Ug/mtJPvhCbbe2+O6TjeRwuG+qywbtMUVYagYwpxGO2cou/LC3ouDB+H+Q8Gm95qIXeR7XO9O3+/4TrY84e5lfbiEfZon43uJto7qnV31OfD0FiXAOrMVDR9iaRjXg6ivRLu3zrebYP5DbbSTvihpPyuCe0d2IUQ+GCW8hT5SUJZJ2Z7LmfX0p7rjB3ae6+sEFfQPoIdCYkFkg7VTMXLaXpWYmPzhLUz7TDV3AEX7VtpJw2hIpiTZrQ3c7Aw2sVfc96sLarptnj3g9OSezspbyxm6sOEdmW0Xb8bNZpTcNqhuRNrDpH2Zyy/AvV79WkH+KAuG3AnL13GcgZLj94o2femvRwbg5nJ4btCr75VthNXjlPcZ5pMnZRoMuNQY/kqVPdGBprCrlSfq9cAMIV7XTsLuPwBdGhvRkvJ4leITbTr2ZhXBjgiiQBDP5NsU+iagbIT59JUb87am/aZ5t4T7dtoX2QSceXIv8EttNfkGT72TZq+JbHVaKtzw2BgtIvCntusV/RYtjc9Cj33sPZor5+TECVbhuAsEqgiqBtdpriSbP9smnCfuAjkWt2F9qowQuv5zIV/IQnptKP6mlDYKz2tdDOkvX5W+vfa71nZBArVTA8DV5tzFfRoL/1P0Pz8RQuCEe3Vr6hvBTCbSZ92WbhvXJOmO5/XT2phUrpTZGNj4I0dQo1or5exHIqQaCnuoMkUNncYF0zlW2iHgdXCKsSLFmrHsJ6VZ0mzI9prFRUJPa1BSaut6vco3Edn2qeN/DreGCxk5wCM9loIIrcCrXrSX6UaRGmJ6tXy838fKRvOm7+eVEWF8loemKEmI+qZM4uQ/o5a+HeX7UPhXg68YVMbmY2ncC2LX22msGIIGa9khrxek2k1RzRn0VxQV5ucOkcqGEwMEFJjmdfYK9bfiNJeyld0tmt6HOjtqphyUlyTdOKgNpzpRiErgqFKAayquCk2oL38owIkvrJdMeyvyaCeUlTyc5jQrqIJo4gLa9QL90v/5o75E5qIw0mcz4D2ypRhuvkTqgWvktuy5wlsX4mGdoPFwJeDpccWSH2Z+rgbEUKgXeW5g1aW1uKges9Mlb8C/1s/q9qmpft/K6x/CotZgNYJdgDtpauUKNoR2g0HggXchR+WWm0lMszVtBcPq7sCaA7DvuxGUTSqabO6xUOZNLo4RmivJ5DuryjHn0C7KS1QmH5katjb8BndFe5D2nNBpHoxSvUS+QBNprS6AFHuN0svDXhocNmJwka5MjIM68MOade0KLz8uDAa5V1K6LYm7rCmHfeRAdBpr6Qg6ddulO09MTD39Q0GefgnEPPZu1mOHEA7/KG6Atx0x72mvRfnUt6c4iRxey3thiDa66uFpzL4qd2gIYHR3lOCFMYwqsnoS2+yHSz7CLRPyn9+AzCkqVF3HRa0F2Ekh8qx3J/2vnDvG2SQtVRvIIveFaesLwUfPJQ+7SV2g9zIUkc3flLP0TEwaLo2Z0MFcufCmky76S+k+l32aTf5kx9Mm99Hj7vn0+BE2rNzRsKsWuMdQTt8EB2buhnGvYhy7u/9ALNZuxjVqRzQzsrHQDTLh8HnpSug30T1NCrau6sOMu3FXDhyPwAn2dtztW1UJ64YlcEjKBQeQ9JkClhGimqdGrM/7X1/KR+6ErggWcmzw8wwg0+RnvGQ9uxHDosRFcPhL8YvVzTjExPVhTCnSDLtgjRDVUf2aP9e/jIle5lihWlWwbAZNPhrRLuk6amVcD+CdlarAIgCqcbRsbqfCqILDQVI6z95He35i8WGtENDu9yLdrYn7eMNXcogp27kQOXt8PXiYEiRMMOmUIfkiHZNWonUMSbH0I4YKfC1XHep1zfZ5Sufcct/5f/dSLue0K52oV21tMtdaZ/k7huK3o4EA/Dl4L/ByCJDbpKmyRiq97Cw8R5Ce5WeFN25ehQeCdQ1jbhKZnanu/1p9/eun5B2pkkxkO1vc5mRjFI8gBCUO6e9GO9p6pk5nPZy2eadJuMpZd4lJZpmQNFJ+5x2imxv3a4xAHEYNbBBmdtEu4A3QHu5NLJdDrX2tkuKw4LcBtEDO+ntT6LJyNs1GWRvlhQNDf2Qtw1DQKFdUHwZ96K9McuUkR1y3iUtBJfabqZdsY02mb1WqXelXZBot/eIxdMW2aXvivYCbl3jD3A17VdNj4OnTLZAUl3korW3b1Bage1Pu5q675GzxxU2oAk1jSd97wX7UqfhJ6S9rJBgf0HepcTTx98e7YokFcvQJhV8qcUcT2yAxVTeSnv+uMcBofRaYa5sFZZQyKkVU26k/Y3p7ZW9sbBJovmqb4/2ujwOLRpDB9qLYKENbX/aNTXaX5FpD/W9Vd8eUGoyYtbicTRNBt6YTaZZlc5cR1fo7YLerqEddxtMFxPxUvpCdYM1WxPsTLu8UJzUlQGAUtGaIfpMZoAwuRH6w6hlQ8ApcTKFvR0mwkPdhfbiMvIyPX6rTUZN6wlQKg4PaZcUF36ZUYbG2W7ZzHlv2iujbd9v1wk0HtVvt7HVdb7zesMrq+Y7u6Lt4ktlIO5AeyUZVRW4vgPtgiQqZ21IO6nWcVPlHzl3vC3Y0bQbQkwl9GpzDWW7z50xmOJdxbKQG412eaEtU6GKdz6M9k4VDEHIABKcYCXL0iLhevDHeal6zkkdvJnKwmiKM7ct9L+/TaaKegWA6a+g0h7uXaK5ilmPfG/Z/nZiIMcrSs1uo11NntvGNqadC0L2jcBXabya3/E4QVnX6j6AdphVTkCCX6i0O96/IbkrxWX1zrQXEa5sx/j2y/W0wwa3JpF2KMJI2WQWu5F2RJdtqxXyGqX0QEzpeQFAtAB9iVuGHWeTadLWq7Fx6re4XEt7nV4acxWrcNXxc7oliU+PcpfERtolXEc7Ltz7GXg02Z4/OTnMWqHhPqmexGtzMsu2DHKTuOgE5CCph2u6eOhkfVNUijM5gnZoK5rBoNLFVtqrxUG45T/zWzTDbA687vsj8lKxG70+hGtwMJH21knf6Y5WwX1SGa8qFxqSddJSgDdVxvMaT1XNCr7mlbsDKvOdOYp2ZMddmW8HjG7kso324vHFzFxaPJo7U8O0sMKg+kav5gCQag6UdR8IIVxACKpLj/RG2vPXVQ/2wFW0XZSn9dvrwl2aJ7t4Y202MNxSxvBVtnNp2qE5iHbWRi3aHY+CgVuaXsjO0LvU6GWiZqoQFT3JFISCQQtWj+rJwCzGFSml3aHdjB2RVNobs0w/IZq8Si2Ui15Cvh8oQcB9Wr+9De/ytaWRStCirnXFsVNtEUT05ANpRwtnhnq4/QC1QeQAEhnV0g5o4A3OGlavb1ThpKoV1j5pLFJTzxUmNDmJKNvr8oKGVqZiSHvhy5GdIZRBEE+V92n9diDHKoi2DC09zkHww1apbENdaapstz7P3pudbhkqS/+wFGZbA3lczwfaOpDVk6XVgWyLwsIoZXroU+eCJto3aDK1aY+NKpGam2r8sk2Rq1hBfTLuGSIH0M42hyAPMvV8yfd8Bz34LR+l3u5Cihezgl+nm74BY1a9Cqnxm51MrfHbLi9N5QShy/YSlWFoFZX2yrSni6R3X83YVEN8A+1bcEdeLeK5orvv0l60b5lnZtkc3pQU4A1WHYNHqNclO7MCcC2SehPtzS9Sa0k2jm84ojuWznoPFQlwlSZTCuLxkTTamwlD1bYOKS70GBXCDpKwAfdG5fun2TgrHCXb2Tbc+7I9OU7XajJF9G8RGdLsk7BK4GaRX5tDZrQjMcXKGK27a5Eu7bJd00jOYTvthZwder2otKMGtXXcZVMP+kbapxsgjnwTpHOLFdpRtMNcmaFUxiucacKvucs67OV41lHwdrdy19qFeltiSNNtJeRsmVk8FOavINK+IaJhA+3o1l9uBNsh1HAz7T0tEB+htmT95FxR6qvHyXY0ID0fKkplvFYMtiEHPf/IxhyEadXZXfbUY938z2zXayrtmRpggKqfCL6XbjGNpaHRzpCdzqnXG2/s2mzbfRjtkztZlg6k3CW5bam+ZYNktpH2XfZLxf0R19Ge2774XrTTV47zwDEi7cO9yy+zqCLWWTWFwkMw8O3tSfvoTky1l0W/VpiZjfhVAlhu8y7RQRCUEnRo4ZaraI97F5lZsW867dSsRwO3epeKyCcs81hpPdWc0KwHt97gmFNyO+3mD4R21b2T1rOleSdOv6V9PK9quErfEBKtrTevnw8zJVOBIdCO3uMVtK+DODtsC+006S7h5t2BS8G4TFT5gl8oZ2Iw8/B9b6ReVhUpAVPZnYLLbUWyEJ/U+j8B5HoUYF/ywZ1kv8IuGwFCoinWZXk3vWoyA/fG/FkpvjEqjDrp2p2eDEm2I7hfQ3tUiibxuRtpn2jDsZObd36vBaPzh3NnVODRVQaTOIv8XAjFBVIcJbt3w+9kw40McNe9/TfGhqnt23ZUQqijvXsPGIl2bAlwHe3e5i7ZjpoMa/ebaacwdnsMJI5K/QUnbfOEn/uIhiykt52Pj7wYFTTg3VW+oRWYGJc4aRVFYXyMNU22YyYrjiXmiOn26lb1I2zSs432sUlNyT2yOagPv0roY6/e0Il1GGHdWx83JqlraPeJMTyFuIlFT9QhTIFMu89JUeJG2e5XVBPRfg3tvZom1hNGlpzj3YFJKd3lbobiHdDu4C18SkpP9EZoTnHil/8PA7hVtrOw/glK5lqGynMlU+PTPuziKhK/0g5ZF/OnC0rMrCP2QmufRGDi/YlqCG05ceJz20W2N1uFHaaCwBvp1ktTG7q8NB0W3IRTwJ2ilAt9hnGC2Rba6x9x3UjFNBu3Mb2+eqylPAgBP2B22O246/kQ0mmH0sJBDY8gTHWvId5TvuKfRLzWpfmHMttxF9qruXj27aYXf1vZFvpRGyrB1PfX/udW2jltx6I70e7ePg4H9Cu1vGZCgu0jXmx8O5/uN9K+20wH8IbVUci3IN94n1TayXUgD9NkXBy22b93a6NTcM8JifiQHkT7Kzcq7aPdgaFy2J+07/SDT9rvSDsQd3CtYlaAnbSftD8b7cRtehmjHkeYwmuVMfs8on2kyyFaKJS1ERram1MeosmetN+RdjYtvRBJ0IPD1jrVrPDRV7U48kACKPMOo+HJKUxmzXJbO8o6buIAqi6x+3C0A9SXRTo5aX9l2uU4UyO0IghvmFLLU/oXzA9pP1vZPjut7gD7xn2VfTR1vKSLoRl+cdL+erSXYcWqjc91HsJ+6o7twSVYgxHGu32Dq3z53qyr4eUDrIEQLv7W35xavevG72DhNl8wrjKQUz+4EDJkRcvkWo7592uXJuyGp5ez4uHgbyzv1p/lowJUCAVIYQJKwkn7y9LeFLIUElbNISbbVwEjvHpfwtZh6qJMXhTkN5M80+4qsgi18m+InzRESIJXVba39pb95V1LsR06L84CpSNA6KibmdyFAKqqpJIX2HKBuKET0QuZP2l/mgZbKlpbQHhZB7IpoVgu99zCUsdJwuYsW1HrKJWxQoF/FcI+bEpzV6nOHbJ8IcLn5VCfdKtSnPlK+/Jn6evbmfRfXybNcqrsVW1shUwBgfFwGdzFYrlOCqa32pvN8tUq9iJd3omLMuQn7c/NOyf7ri+BlLS+Q0oo8qqCVka71+jtktb4paGvJeVSGaVf6+q0EFDwu4+lc5+jiiGyQugZ7eGoFHRrITchWT2cyoV/EU0KzJXrjl6r3u4C3MIB9mzlt3X2KSqg5YtqMocZnN6cT3YSFdeGWNpwUi3xsiWmrgSZ0S6DT1r59a4MOk4U7fwSDS6OUunw9duPMMwms9Iev1OuR/A7MStflN2EHbzi5YzP1fWvm9OpfIHYFLJh1hv1GpZ9d0RS307Z/tp6/ZYaDqqp7bbSrqK6rwNP8SvuNWidmXOc8cXC7SudRdIKe/tKuw5vg10KAKwWdP+6FF2y7BgZZorM3h7ek6xoqfGZShoeIKjuRbvV5w6IP/JhvU/1im7aal609X9y2oOFIwb7R+FunKy3In+NeHZoWnxtoRzcu5TRHl6GhY14qHaX03mXyhWvMtGQ6lhuaPc3lSY2d7R74X0a7UvS7mdevf+77O5fPRfuGwrKYcXb+rRHdSNAX80harWoKDmhnTW0e35N2+VKO0Np1+sGpF6j4iyWfxL6Nb1L4TK7ha5G/0awcegd+kVcJoe9+fpKyT6h3f3HrwHB057vZ+wDEEJ2m/FFAa6gve5yK+1haS3dGkXwk3aSdHRjvBvt0RQBdxlzRiqLhxUTHtPuNXevtLB8qejXhEFbd+VfnGl8M+262oWbQDuiyYQkOGfXhJek3brYdJX/MTRoYGFEJe3etKCFqGt8zs5Hu+RVVOKRYUzA5LxUk+F4JZUu7X7SsBs38dzGgoxvsB6utFc2mR7tbTrwmHaoVqnepsNi1Ru3Cn7RVWoMi6hETZWxkoc4lXF4bA1WcjNqsC0n+3bRbzy/eAfKsL78HsLeG7q8pToOcD/eCbVrervCjfR2R5M3lRSmxGzkoiVQQJD/mAWyS7t7TYiyPQ6vXi2QwXrEwljaZa18RdpbQzSEclLR2V0fWcaQJgCTEa/YFgXpFz8fMdVnxQll1l9hD84zzndaqg6rQAoNvX2yh5qMXxEEb9UHs24br938p8PyNCCaLPO+cARBk8m8S8v0xL0vtaXdfsnjsDfepaUzlZ7jK8p2F6cUApWUEmZRHZfmS7RImy/ur6uV8vX7bBkOe4D+EKIzwmfpxsxXg/NnLRqSCsO+/EdK5Q/jJgQlxSik0F+sxbWczN13PlLJr5kurivkeLu4cwcbviPuaBXIUM0RWE/RG9LubXv51tHWze9c9NrvTGyL5nMTjIyO3uVqWhgg6e1+nWpCl6Yn20NogOvWF6lVmqfIAftXG8Bgf/6L6u0yRri6ffpUFmrk4jIg2VdkEXqk/Jyn84I6Kq+QGGRyqOwZ+411nqL2aMqSaSCySvqa5YXZZFm4SvkhSR4hsSfu1ldQFwASblffQf2fLCoMoT34M6OIMWnLAPee+phJkbxWMdzGD+WE9jAbrF0qDrhsZ2u3vFyT+xWWf5xCZLPpS9Ne8GoirzribdbCwSbGFYXAPFm+ChXtmMEaqv6gNkXzkvYycstHU7mYPSXmxSe38m5Fn3bzhptLjOYAIx+jvXcfz6guaeaSQqT9c7kw0K4O0qTmP8dJL73Ybi8SeUkRv+yPwIYovUtZBdywPRXT61vHVSpl50WSCLZHrvLLrhXZ7m1wfxTtmnu5w9fZFyK4nnoegrHDF1YPlDa0ztVEsmLDV1mqaDc8yOVl5kxwpv7S3BHEnd942kVxu/E3tsqSfznsVKtFyAq1xyv/Xqpjyl3QLT7ZihM1HwEM/QguiwLqA/JuVktBL11veQJrJkYvpa+8bnPZ9j5el3bNMk7df7jfrlJA+sx8WoMJFZ61K4QW4mPjKhVqTSbmQkT1JL5FYu0v0q7ju6LDws3Pq0mhCse7lyHIKZB8/8iOwhB1e/dtckj+CrSJTptT5mjFhItuARrzMtt62SemnQfT1EXHvxmvnDunh9+yx7ag7HhNxoTKgL7+hLNA1rRrb+D1F5ARf3t06i/K6vIevED3Fkh9Saa7+KXKNOpHN0Cx7h/+WzcLe+z56L9F/bey61B5V1nYFe0uph9W0pQT6iq4jHizzVZU1X16GEQLJEJ7QjlcUjUbv4mwSvVOQR0nmnX1AFHKs/KFSZZBdrYnbQ+knSXSvBbBfZgRRnu2mzeMaWdT2lWivbiHmnbIaYe1er1mZ1T0SfsttDvNxOiE2+VShGOEVY03J2j3PogUOUCg3a+C8/66tCdNxicxuNcwbNsdjIXvpQTpSftBtLOUlavSGjSoEtptIGx1cB4chS5fwevtyCoVpR3EmtTmK273aNfrrfJ0Jw58G0QPyUZ0tpP262mPyotH3ElUK9x5EK3WSrwK6dWmAkChPesvPwSjXXGINiEVr2/3CuDKm3D0SfuT0y7N2vijaIei3AIPkQEibjHoDeDOQWoyd5Fp7O047bG/sNEFSrvX7n04pVf0lUp7jYQ0fH1qMk/PO1xX5Xxf2nW+M2i2YaWte5JXvA3h/7wTOYDSDkV/rKO3h4AEWW0D74ww2RfmNMq8Cu1HTiFJCwnhEpbGGFeRCkakOGgjosUR8s8pwcFGf8XIAZFojz71EHwkUsmHsr90iPONJ23KiBRom64nU8DfuoPgycxr4H4g7dbf75PrwsZKzjOZ3DXpz+vhdrOWDywmx/vPsG7TFE5weytB3PsJ1r9kl4znp7TfdLK7G2huMTs+xpO4okCSn/bHs+3xOjQf83Dy+vP2/Tir88e3sBa3LWviPnBH0pdt/w+2qQ9Mztb0qAAAAABJRU5ErkJggg==">
+    </a>
+    <div class="topbar-spacer"></div>
+    <nav class="top-links">
+      <a href="#bovespa">Bovespa</a>
+      <a href="#bmf">BM&amp;F</a>
+      <a href="#zeragem">Zeragem</a>
+      <a href="#notas">Notas legais</a>
+    </nav>
+    <button class="btn-print" id="btnPrint" type="button">Imprimir / salvar em PDF</button>
+  </div>
+</header>
+
+<main class="wrap" id="topo">
+
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span> Tabela vigente · atualizada em 06/2026</span>
+    <h1>A estrutura certa para quem opera <em>profissionalmente</em>.</h1>
+    <p class="lead">
+      Como escritório credenciado à <strong>Genial Investimentos</strong> — a Casa do Trader — unimos
+      estabilidade tecnológica, velocidade de execução e o suporte próximo de um time focado em resultado.
+      Abaixo está a grade completa de custos operacionais para <strong>Bovespa</strong> e <strong>BM&amp;F</strong>,
+      organizada conforme a ativação do <strong>RLP</strong> (Provedor de Liquidez de Varejo).
+    </p>
+
+    <div class="switch-panel">
+      <div class="switch-copy">
+        <div class="k">Sua configuração de conta</div>
+        <div class="v" id="switchMsg">Com o RLP ativo, <b>WIN e WDO saem por R$ 0,00</b> por contrato no day trade.</div>
+      </div>
+      <div class="seg" role="group" aria-label="Exibir tarifas com ou sem RLP ativo">
+        <button type="button" id="btnOff" aria-pressed="false">Sem RLP</button>
+        <button type="button" id="btnOn" class="on" aria-pressed="true">Com RLP ativo</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="5" stroke="#7E93A2" stroke-width="1.6"/>
+          <path d="M11 11l3.5 3.5" stroke="#7E93A2" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="filtro" placeholder="Buscar ativo: WIN, opções, FII…" aria-label="Buscar ativo ou tipo de operação">
+      </div>
+      <span class="hint" id="filtroHint">Todas as linhas visíveis</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 BOVESPA ============ -->
+  <section id="bovespa" class="rv">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Mercado Bovespa</h2>
+      <p>Ações, opções, FIIs e derivativos</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Day Trade <span>· operações iniciadas e encerradas no mesmo dia</span></div>
+      <div class="tbl-shell">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de mercado / ativo</th>
+              <th scope="col" class="h-off">Sem RLP ativo</th>
+              <th scope="col" class="h-on">Com RLP ativo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="asset">Ações lote padrão</td><td class="c-off" data-label="Sem RLP">R$ 0,99</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Ações fracionário</td><td class="c-off" data-label="Sem RLP">R$ 0,99</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">BDR <small>Brazilian Depositary Receipts</small></td><td class="c-off" data-label="Sem RLP">R$ 0,99</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Opções compra / venda</td><td class="c-off" data-label="Sem RLP">R$ 2,49</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Opções exercido</td><td class="c-off" data-label="Sem RLP">R$ 2,99</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Opções exercer</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Fundos imobiliários (FIIs)</td><td class="col-both" colspan="2" data-label="Sem e com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">ETF de renda variável</td><td class="col-both" colspan="2" data-label="Sem e com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Termo</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Zerada compulsória<sup>2</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Operações via mesa<sup>3</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">DEB, CRI, CRA, FIDC e ETF de renda fixa</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,05% do volume operado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Swing Trade <span>· posições mantidas por mais de um dia</span></div>
+      <div class="tbl-shell">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de mercado / ativo</th>
+              <th scope="col" class="h-off">Sem RLP ativo</th>
+              <th scope="col" class="h-on">Com RLP ativo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="asset">Ações lote padrão</td><td class="c-off" data-label="Sem RLP">R$ 2,99</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">Ações fracionário</td><td class="c-off" data-label="Sem RLP">R$ 0,99</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">BDR <small>Brazilian Depositary Receipts</small></td><td class="c-off" data-label="Sem RLP">R$ 2,99</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">Opções compra / venda</td><td class="c-off" data-label="Sem RLP">R$ 2,49</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">Opções exercido</td><td class="c-off" data-label="Sem RLP">R$ 2,99</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">Opções exercer</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Fundos imobiliários (FIIs)</td><td class="col-both" colspan="2" data-label="Sem e com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">ETF de renda variável</td><td class="col-both" colspan="2" data-label="Sem e com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Termo</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Aluguel (BTC) tomador<sup>1</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,25% do volume financeiro</td></tr>
+            <tr><td class="asset">Aluguel (BTC) doador<sup>1</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">30% da taxa</td></tr>
+            <tr><td class="asset">Zerada compulsória<sup>2</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">Operações via mesa<sup>3</sup></td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,50% + R$ 25,21 · mínimo de R$ 40,00</td></tr>
+            <tr><td class="asset">DEB, CRI, CRA, FIDC e ETF de renda fixa</td><td class="col-both" colspan="2" data-label="Sem e com RLP">0,05% do volume operado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 BM&F ============ -->
+  <section id="bmf" class="rv">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Mercado BM&amp;F</h2>
+      <p>Contratos e minicontratos</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Tabela geral por contrato <span>· day trade e swing trade</span></div>
+      <div class="tbl-shell">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Contrato / ativo</th>
+              <th scope="col" class="h-off">Sem RLP ativo</th>
+              <th scope="col" class="h-on">Com RLP ativo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="asset">Contrato cheio de índice (IND) e dólar (DOL)</td><td class="c-off" data-label="Sem RLP">R$ 0,50</td><td class="c-on" data-label="Com RLP">R$ 0,50</td></tr>
+            <tr><td class="asset">Mini índice (WIN) e mini dólar (WDO)</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Futuro de cripto <small>BIT, SOL e ETR</small></td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Mini S&amp;P (ISP)</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Micro S&amp;P (WSP)</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Contrato futuro de ações</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Futuro de ouro (GLD)</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Micro Ibov B3 BR+ (MBR)</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP"><span class="zero">ZERO</span></td></tr>
+            <tr><td class="asset">Opção de mini dólar</td><td class="c-off" data-label="Sem RLP">R$ 0,12</td><td class="c-on" data-label="Com RLP">R$ 0,12</td></tr>
+            <tr><td class="asset">Opção de Copom (CPM)</td><td class="c-off" data-label="Sem RLP">R$ 0,99</td><td class="c-on" data-label="Com RLP">R$ 0,99</td></tr>
+            <tr><td class="asset">Taxa de juros (DI1)</td><td class="col-both" colspan="2" data-label="Sem e com RLP">1,5% da tabela TOB<sup>2</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Posições específicas e outras mercadorias <span>· valor por contrato</span></div>
+      <div class="tbl-shell">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de operação / commodities</th>
+              <th scope="col" colspan="2">Valor por contrato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="asset">Taxas de câmbio</td><td class="col-both" colspan="2" data-label="Por contrato">R$ 6,00</td></tr>
+            <tr><td class="asset">Commodities — day trade</td><td class="col-both" colspan="2" data-label="Por contrato">R$ 2,99</td></tr>
+            <tr><td class="asset">Commodities — swing trade</td><td class="col-both" colspan="2" data-label="Por contrato">R$ 5,99</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 ZERAGEM ============ -->
+  <section id="zeragem" class="rv">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Corretagem regressiva na zeragem automática</h2>
+      <p>Faixas por volume mensal</p>
+    </div>
+    <p class="lead" style="margin-bottom:26px">
+      A cobrança da zeragem automática é definida pelo <strong>maior volume de minicontratos</strong> operado
+      pelo cliente no mês anterior ou no mês vigente. Informe seu volume para ver a faixa aplicada.
+    </p>
+
+    <div class="zer-grid">
+      <div class="tbl-shell">
+        <table id="tblZeragem">
+          <thead>
+            <tr>
+              <th scope="col">Volume de minicontratos no mês</th>
+              <th scope="col" colspan="2">Custo por contrato na zeragem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-min="1" data-max="19"><td class="asset">De 1 a 19 minicontratos</td><td class="col-both" colspan="2" data-label="Custo">R$ 24,50</td></tr>
+            <tr data-min="20" data-max="499"><td class="asset">De 20 a 499 minicontratos</td><td class="col-both" colspan="2" data-label="Custo">R$ 23,25</td></tr>
+            <tr data-min="500" data-max="999"><td class="asset">De 500 a 999 minicontratos</td><td class="col-both" colspan="2" data-label="Custo">R$ 22,00</td></tr>
+            <tr data-min="1000" data-max="4999"><td class="asset">De 1.000 a 4.999 minicontratos</td><td class="col-both" colspan="2" data-label="Custo">R$ 20,75</td></tr>
+            <tr data-min="5000" data-max="999999999"><td class="asset">Mais de 5.000 minicontratos</td><td class="col-both" colspan="2" data-label="Custo">R$ 19,50</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc">
+        <label for="volume">Seu volume mensal de minicontratos</label>
+        <input type="number" id="volume" min="0" step="1" inputmode="numeric" placeholder="ex.: 850">
+        <div class="calc-out">
+          <div class="k">Custo por contrato na zeragem</div>
+          <div class="v" id="calcValor">—</div>
+          <div class="f" id="calcFaixa">Digite um volume para ver a faixa aplicada.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTAS ============ -->
+  <section id="notas" class="rv">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Observações e notas legais</h2>
+      <p>Leia antes de operar</p>
+    </div>
+
+    <div class="notes">
+      <h3>O que incide além da corretagem</h3>
+      <ul>
+        <li>Para <b>pessoa jurídica (PJ)</b>, as tarifas são aplicadas estritamente de acordo com o valor padrão, ou seja, <b>sem RLP</b>.</li>
+        <li><b>Emolumentos e taxas de registro</b> cobrados diretamente pela B3 incidem sobre as operações independentemente dos valores de corretagem citados aqui.</li>
+        <li><b>Impostos legais (ISS/PIS/COFINS)</b>, somando a alíquota de <b>9,65%</b>, incidem sobre os montantes finais de corretagem, sempre que devidos.</li>
+        <li>Ordens válidas por <b>mais de 1 dia útil</b> podem sofrer cobrança individualizada para cada pregão em que houver execução parcial.</li>
+      </ul>
+
+      <div class="footnotes">
+        <p><b>1</b>A tarifa de empréstimo de ativos (BTC) é repassada conforme divulgação oficial da B3, considerando prazo médio de contrato de 28 dias.</p>
+        <p><b>2</b>Os critérios e regras aplicados para a execução da zeragem compulsória pela mesa de controle estão publicamente descritos no manual de risco vigente.</p>
+        <p><b>3</b>O custo de mesa de operações aplica-se a ordens manuais via mesa, exercícios de opções tomados na ponta compradora, robôs de risco ativados via Trader Cockpit e liquidações de vencimentos futuros.</p>
+      </div>
+
+      <div class="alert">
+        <b>Multas e saldos devedores.</b> Fica estipulada multa de <b>1,20% ao dia</b> sobre qualquer saldo devedor em conta corrente que exceda o limite regulamentar de R$ 250,00.
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-copy">
+        <h3>Invista em um futuro Genial e Seja Livre.</h3>
+        <p>Confira as regras de ativação do RLP e monte a estrutura de custos ideal para o seu perfil de operação.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://wa.link/hlfh2p" target="_blank" rel="noopener">Fale com um assessor</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img class="foot-logo" width="749" height="132" alt="Seja Livre Investimentos | Genial Investimentos" src="data:image/png;base64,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">
+      <p>
+        Seja Livre Investimentos — Assessoria de Investimentos LTDA · CNPJ 51.427.741/0001-94<br>
+        Escritório credenciado à Genial Investimentos.
+      </p>
+    </div>
+    <p class="stamp">Última atualização da tabela: 06/2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body = document.body,
+      btnOn = document.getElementById('btnOn'),
+      btnOff = document.getElementById('btnOff'),
+      msg = document.getElementById('switchMsg');
+
+  function setRLP(on){
+    body.classList.toggle('rlp-on', on);
+    body.classList.toggle('rlp-off', !on);
+    btnOn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnOff.setAttribute('aria-pressed', on ? 'false' : 'true');
+    msg.innerHTML = on
+      ? 'Com o RLP ativo, <b>WIN e WDO saem por R$ 0,00</b> por contrato no day trade.'
+      : 'Sem o RLP ativo, <b>WIN e WDO custam R$ 0,12</b> por contrato.';
+  }
+  btnOn.addEventListener('click', function(){ setRLP(true); });
+  btnOff.addEventListener('click', function(){ setRLP(false); });
+
+  /* busca */
+  var filtro = document.getElementById('filtro'),
+      hint = document.getElementById('filtroHint'),
+      linhas = document.querySelectorAll('#bovespa tbody tr, #bmf tbody tr');
+
+  filtro.addEventListener('input', function(){
+    var q = filtro.value.trim().toLowerCase(), achou = 0;
+    linhas.forEach(function(tr){
+      var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      tr.classList.toggle('hidden', !ok);
+      if(ok) achou++;
+    });
+    document.querySelectorAll('.block').forEach(function(b){
+      var vis = b.querySelectorAll('tbody tr:not(.hidden)').length;
+      b.style.display = (q && vis === 0) ? 'none' : '';
+    });
+    hint.textContent = q
+      ? (achou === 0 ? 'Nenhum ativo encontrado para "' + filtro.value.trim() + '"'
+                     : achou + (achou === 1 ? ' linha encontrada' : ' linhas encontradas'))
+      : 'Todas as linhas visíveis';
+  });
+
+  /* zeragem regressiva */
+  var vol = document.getElementById('volume'),
+      out = document.getElementById('calcValor'),
+      faixa = document.getElementById('calcFaixa'),
+      tiers = document.querySelectorAll('#tblZeragem tbody tr');
+
+  vol.addEventListener('input', function(){
+    var n = parseInt(vol.value, 10);
+    tiers.forEach(function(tr){ tr.classList.remove('tier-hit'); });
+    if(isNaN(n) || n < 1){
+      out.textContent = '—';
+      faixa.textContent = 'Digite um volume para ver a faixa aplicada.';
+      return;
+    }
+    var hit = null;
+    tiers.forEach(function(tr){
+      if(n >= +tr.dataset.min && n <= +tr.dataset.max) hit = tr;
+    });
+    if(hit){
+      hit.classList.add('tier-hit');
+      out.textContent = hit.querySelector('.col-both').textContent.trim();
+      faixa.textContent = 'Faixa aplicada: ' + hit.querySelector('.asset').textContent.trim() + '.';
+    }
+  });
+
+  /* impressão */
+  document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+
+  /* reveal */
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduz && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
